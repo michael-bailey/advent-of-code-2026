@@ -5,7 +5,7 @@ defmodule Mix.Tasks.Aoc do
     Mix.Task.run("app.start")
 
     # Make request to get day input data
-    url = "https://adventofcode.com/2026/day/1/input"
+    url = "https://adventofcode.com/2026/day/#{day}/input"
     { :ok, %{ body: body, status_code: status_code} } = HTTPoison.get(url, %{}, hackney: cookies())
     if status_code == 200 do
       IO.puts("Successfully fetched input data.")
@@ -25,7 +25,7 @@ defmodule Mix.Tasks.Aoc do
   defp cookies() do
     # Replace with your actual session cookie value
     [cookie: [
-      "session=#{File.read("./session.txt")}",
+      "session=#{File.read!("./session.txt")}",
     ]]
   end
 end
