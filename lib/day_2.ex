@@ -3,7 +3,7 @@ defmodule Day2 do
     input
       |> parse_to_atoms()
       |> run_program()
-      |> IO.inspect(label: "Parsed Program")
+      |> IO.inspect(label: "Got result: ")
   end
 
   defp parse_to_atoms(input) do
@@ -19,16 +19,12 @@ defmodule Day2 do
   end
 
   defp run_program(current_count, [step_atom | rest]) do
-    steps = current_count
-      |> IO.inspect(label: "current pos:")
+    current_count
       |> rem(6)
-      |> IO.inspect(label: "current step: ")
       |> find_atom_in_pattern()
-      |> IO.inspect(label: "curret atom: ")
       |> steps_between(step_atom)
-      |> IO.inspect(label: "moving steps: ")
-
-    run_program(current_count+steps, rest)
+      |> Kernel.+(current_count)
+      |> run_program(rest)
   end
 
   defp run_program(current_count, []) do
@@ -44,11 +40,11 @@ defmodule Day2 do
     count_to(start_atom, end_atom, 0)
   end
 
-  def count_to(current_atom, target_atom, count) when current_atom == target_atom and count != 0 do
+  defp count_to(current_atom, target_atom, count) when current_atom == target_atom and count != 0 do
     count
   end
 
-  def count_to(current_atom, target_atom, count) do
+  defp count_to(current_atom, target_atom, count) do
     next_atom = case current_atom do
       :r -> :o
       :o -> :y
