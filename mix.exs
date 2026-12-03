@@ -14,7 +14,7 @@ defmodule AdventOfCode2026.Project do
   # Run "mix help compile.app" to learn about applications.
   def application do
     [
-      # mod: {AdventOfCode2026.Application, []},
+      mod: {AdventOfCode2026.Application, []},
       extra_applications: [:logger]
     ]
   end
