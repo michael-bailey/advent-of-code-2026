@@ -31,7 +31,7 @@ defmodule Day1 do
       |> Enum.reduce(&(&1 * &2))
   end
 
-  defp count_frequencies(number, acc) do
+  def count_frequencies(number, acc) do
     Map.update(acc, number, 1, fn num -> num + 1 end)
   end
 end

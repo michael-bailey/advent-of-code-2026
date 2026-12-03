@@ -1,9 +1,27 @@
 defmodule Day2 do
   def run(input) do
-    input
+    atoms = input
       |> parse_to_atoms()
-      |> run_program()
-      |> IO.inspect(label: "Got result: ")
+
+    atoms
+      |> part1()
+      |> IO.inspect(label: "Part1 Result")
+
+    atoms
+      |> part2()
+      |> IO.inspect(label: "Part2 Result")
+  end
+
+  defp part1(atoms) do
+      atoms |> run_program()
+  end
+
+  defp part2(atoms) do
+    atoms
+      |> Enum.reduce(%{}, &Day1.count_frequencies/2)
+      |> Map.new(fn {key, value} -> {key, (value * 6) - 1} end)
+      |> Map.values()
+      |> Enum.reduce(&(&1 + &2))
   end
 
   defp parse_to_atoms(input) do
