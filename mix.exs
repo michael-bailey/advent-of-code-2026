@@ -21,7 +21,11 @@ defmodule AdventOfCode2026.Project do
   # Run "mix help deps" to learn about dependencies.
   defp deps do
     [
-      {:httpoison, "~> 2.0"}
+      {:httpoison, "~> 2.0"},
+      {:grpc, "~> 0.11"},
+      # {:grpc_server, "~> 0.11"},
+      {:protobuf, "~> 0.14"}, # optional for import wellknown google types
+      {:grpc_reflection, "~> 0.2"} # optional enable grpc reflection
     ]
   end
 end
