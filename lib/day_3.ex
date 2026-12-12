@@ -51,7 +51,7 @@ defmodule Day3 do
       |> Enum.sum()
   end
 
-  @spec process_one_size(any(), pos_integer(), fun()) :: non_neg_integer()
+  @spec process_one_size(any(), pos_integer(), integer()) :: non_neg_integer()
   def process_one_size(input, size, rotation) do
     input
       |> Stream.chunk_every(size, 1, :discard)
